@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jammin' 92 - Your Music, Your Station</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: #000000;
+            color: #ffffff;
+        }
+        .gradient-bg { background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%); }
+        .glass-effect { backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.1); }
+        .player-wave { animation: wave 2s ease-in-out infinite; }
+        @keyframes wave {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(1.5); }
+        }
+        .floating-player { animation: float 6s ease-in-out infinite; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .pulse-glow { animation: pulse-glow 2s ease-in-out infinite alternate; }
+        @keyframes pulse-glow {
+            from { box-shadow: 0 0 20px rgba(6, 182, 212, 0.5); }
+            to { box-shadow: 0 0 30px rgba(6, 182, 212, 0.8); }
+        }
+        
+        /* Fade in animations */
+        .fade-in { animation: fadeIn 0.8s ease-out; }
+        .fade-in-up { animation: fadeInUp 0.8s ease-out; }
+        .fade-in-down { animation: fadeInDown 0.8s ease-out; }
+        .fade-in-left { animation: fadeInLeft 0.8s ease-out; }
+        .fade-in-right { animation: fadeInRight 0.8s ease-out; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        /* Scale animations */
+        .scale-in { animation: scaleIn 0.6s ease-out; }
+        .scale-in-hover { transition: transform 0.3s ease; }
+        .scale-in-hover:hover { transform: scale(1.05); }
+        
+        @keyframes scaleIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        /* Bounce animations */
+        .bounce-in { animation: bounceIn 0.8s ease-out; }
+        
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        /* Slide animations */
+        .slide-in-left { animation: slideInLeft 0.8s ease-out; }
+        .slide-in-right { animation: slideInRight 0.8s ease-out; }
+        
+        @keyframes slideInLeft {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        /* Rotate animations */
+        .rotate-in { animation: rotateIn 0.8s ease-out; }
+        
+        @keyframes rotateIn {
+            from { transform: rotate(-200deg); opacity: 0; }
+            to { transform: rotate(0deg); opacity: 1; }
+        }
+        
+        /* Glow animations */
+        .glow-pulse { animation: glowPulse 2s ease-in-out infinite; }
+        
+        @keyframes glowPulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(6, 182, 212, 0.3); }
+            50% { box-shadow: 0 0 30px rgba(6, 182, 212, 0.8); }
+        }
+        
+        /* Typing animation */
+        .typing-animation {
+            overflow: hidden;
+            border-right: 2px solid #06b6d4;
+            white-space: nowrap;
+            animation: typing 3s steps(40, end), blink-caret 0.75s step-end infinite;
+        }
+        
+        @keyframes typing {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #06b6d4; }
+        }
+        
+        /* Floating animation */
+        .float { animation: float 3s ease-in-out infinite; }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* Shimmer effect */
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        
+        /* Neon flicker */
+        .neon-flicker { animation: neonFlicker 1.5s infinite alternate; }
+        
+        @keyframes neonFlicker {
+            0%, 18%, 22%, 25%, 53%, 57%, 100% { 
+                box-shadow: 0 0 20px rgba(6, 182, 212, 0.5);
+            }
+            20%, 24%, 55% { 
+                box-shadow: 0 0 30px rgba(6, 182, 212, 0.8);
+            }
+        }
+        
+        /* Scroll animations */
+        .scroll-fade-in { opacity: 0; transform: translateY(50px); transition: all 0.8s ease-out; }
+        .scroll-fade-in.active { opacity: 1; transform: translateY(0); }
+        
+        .scroll-slide-left { opacity: 0; transform: translateX(-100px); transition: all 0.8s ease-out; }
+        .scroll-slide-left.active { opacity: 1; transform: translateX(0); }
+        
+        .scroll-slide-right { opacity: 0; transform: translateX(100px); transition: all 0.8s ease-out; }
+        .scroll-slide-right.active { opacity: 1; transform: translateX(0); }
+        
+        .scroll-scale-in { opacity: 0; transform: scale(0.8); transition: all 0.8s ease-out; }
+        .scroll-scale-in.active { opacity: 1; transform: scale(1); }
+        
+        .scroll-rotate-in { opacity: 0; transform: rotate(-180deg) scale(0.5); transition: all 0.8s ease-out; }
+        .scroll-rotate-in.active { opacity: 1; transform: rotate(0deg) scale(1); }
+        
+        .scroll-bounce-in { opacity: 0; transform: scale(0.3); transition: all 0.8s ease-out; }
+        .scroll-bounce-in.active { opacity: 1; transform: scale(1); }
+        
+        /* Staggered scroll animations */
+        .scroll-stagger-1 { transition-delay: 0.1s; }
+        .scroll-stagger-2 { transition-delay: 0.2s; }
+        .scroll-stagger-3 { transition-delay: 0.3s; }
+        .scroll-stagger-4 { transition-delay: 0.4s; }
+        .scroll-stagger-5 { transition-delay: 0.5s; }
+        
+        /* Parallax scroll effect */
+        .parallax { transform: translateZ(0); will-change: transform; }
+        
+        /* Scroll progress indicator */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, #06b6d4, #ec4899, #10b981);
+            z-index: 9999;
+            transition: width 0.1s ease;
+        }
+    </style>
+</head>
+<body class="bg-black">
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress"></div>
+    <!-- Navigation -->
+    <nav class="bg-black/80 backdrop-blur-md shadow-lg sticky top-0 z-50 border-b border-purple-500/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0">
+                        <div class="flex items-center space-x-3">
+                            <div class="flex items-center">
+                                <div class="text-2xl font-bold text-yellow-400" style="text-shadow: 2px 2px 0px #0066cc, -2px -2px 0px #0066cc, 2px -2px 0px #0066cc, -2px 2px 0px #0066cc;">Jammin'</div>
+                                <div class="bg-blue-600 text-yellow-400 font-bold text-xl px-2 py-1 rounded-lg ml-2" style="text-shadow: 1px 1px 0px #0066cc, -1px -1px 0px #0066cc, 1px -1px 0px #0066cc, -1px 1px 0px #0066cc; box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);">92</div>
+                            </div>
+                            <div class="border-l border-gray-600 h-8 mx-2"></div>
+                            <div>
+                                <p class="text-xs text-cyan-300">Live 24/7</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="hidden md:block ml-10">
+                        <div class="flex items-baseline space-x-8">
+                            <a href="#home" class="text-white hover:text-cyan-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</a>
+                            <a href="#shows" class="text-gray-300 hover:text-pink-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Shows</a>
+                            <a href="#news" class="text-gray-300 hover:text-green-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">News</a>
+                            <a href="#events" class="text-gray-300 hover:text-purple-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Events</a>
+                            <a href="#contact" class="text-gray-300 hover:text-yellow-400 px-3 py-2 rounded-md text-sm font-medium transition-colors">Contact</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="openPlayer()" class="bg-gradient-to-r from-pink-500 to-purple-600 text-white px-6 py-2 rounded-full hover:from-pink-600 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-pink-500/50">
+                        <i class="fas fa-play mr-2"></i>Listen Live
+                    </button>
+                    <button onclick="downloadApp()" class="bg-gradient-to-r from-green-500 to-emerald-600 text-white px-6 py-2 rounded-full hover:from-green-600 hover:to-emerald-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-green-500/50">
+                        <i class="fas fa-download mr-2"></i>Download App
+                    </button>
+                    <button class="md:hidden text-white hover:text-cyan-400">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative overflow-hidden">
+        <div class="gradient-bg min-h-screen flex items-center">
+            <div class="absolute inset-0 bg-black/20"></div>
+            <div class="absolute inset-0">
+                <div class="absolute top-20 left-20 w-72 h-72 bg-white/10 rounded-full blur-3xl parallax"></div>
+                <div class="absolute bottom-20 right-20 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl parallax"></div>
+                <div class="absolute top-1/2 left-1/4 w-48 h-48 bg-cyan-500/10 rounded-full blur-2xl parallax"></div>
+                <div class="absolute bottom-1/3 right-1/3 w-64 h-64 bg-pink-500/15 rounded-full blur-2xl parallax"></div>
+            </div>
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
+                <div class="floating-player mb-8 scroll-bounce-in">
+                    <div class="flex flex-col items-center">
+                        <div class="text-3xl font-bold text-yellow-400 mb-3" style="text-shadow: 2px 2px 0px #0066cc, -2px -2px 0px #0066cc, 2px -2px 0px #0066cc, -2px 2px 0px #0066cc;">Jammin'</div>
+                        <div class="bg-blue-600 text-yellow-400 font-bold text-4xl px-4 py-2 rounded-xl shadow-lg" style="text-shadow: 1px 1px 0px #0066cc, -1px -1px 0px #0066cc, 1px -1px 0px #0066cc, -1px 1px 0px #0066cc; box-shadow: 0 0 30px rgba(59, 130, 246, 0.7);">92</div>
+                    </div>
+                </div>
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight scroll-fade-in">
+                    Your Music,<br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-pink-500 typing-animation">Your Station</span>
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 text-gray-300 max-w-3xl mx-auto scroll-fade-in scroll-stagger-1">
+                    Tune in to the best music 24/7. Live streaming, latest hits, exclusive content, and the hottest tracks from around the world.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center scroll-fade-in scroll-stagger-2">
+                    <button onclick="openPlayer()" class="bg-gradient-to-r from-cyan-400 to-blue-500 text-white px-8 py-4 rounded-full text-lg font-semibold hover:from-cyan-500 hover:to-blue-600 transition-all duration-300 transform hover:scale-105 shadow-xl shadow-cyan-400/50 scale-in-hover neon-flicker">
+                        <i class="fas fa-play mr-2"></i>Start Listening Now
+                    </button>
+                    <button onclick="downloadApp()" class="bg-gradient-to-r from-green-500 to-emerald-600 text-white px-8 py-4 rounded-full text-lg font-semibold hover:from-green-600 hover:to-emerald-700 transition-all duration-300 transform hover:scale-105 shadow-xl shadow-green-500/50 scale-in-hover">
+                        <i class="fas fa-download mr-2"></i>Download App
+                    </button>
+                    <button onclick="scrollToSection('shows')" class="border-2 border-pink-400 text-pink-400 px-8 py-4 rounded-full text-lg font-semibold hover:bg-pink-400 hover:text-black transition-all duration-300 scale-in-hover">
+                        <i class="fas fa-calendar mr-2"></i>View Schedule
+                    </button>
+                </div>
+                
+                <!-- Live Stats -->
+                <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto">
+                    <div class="glass-effect rounded-xl p-6 border border-cyan-400/30 bg-gradient-to-br from-cyan-500/10 to-blue-500/10 scroll-slide-left scale-in-hover scroll-stagger-1">
+                        <div class="flex items-center justify-center mb-4">
+                            <i class="fas fa-users text-3xl text-cyan-400 float"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2 text-white">2,847</h3>
+                        <p class="text-cyan-200">Active Listeners</p>
+                    </div>
+                    <div class="glass-effect rounded-xl p-6 border border-pink-400/30 bg-gradient-to-br from-pink-500/10 to-purple-500/10 scroll-scale-in scale-in-hover scroll-stagger-2">
+                        <div class="flex items-center justify-center mb-4">
+                            <i class="fas fa-clock text-3xl text-pink-400 float"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2 text-white">24/7</h3>
+                        <p class="text-pink-200">Live Streaming</p>
+                    </div>
+                    <div class="glass-effect rounded-xl p-6 border border-green-400/30 bg-gradient-to-br from-green-500/10 to-emerald-500/10 scroll-slide-right scale-in-hover scroll-stagger-3">
+                        <div class="flex items-center justify-center mb-4">
+                            <i class="fas fa-globe text-3xl text-green-400 float"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2 text-white">156</h3>
+                        <p class="text-green-200">Countries</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Now Playing Bar -->
+    <div id="nowPlayingBar" class="fixed bottom-0 left-0 right-0 bg-black/90 backdrop-blur-md shadow-lg border-t border-purple-500/30 transform translate-y-full transition-transform duration-300 z-40">
+        <div class="max-w-7xl mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="w-12 h-12 bg-gradient-to-br from-cyan-400 to-pink-500 rounded-lg flex items-center justify-center shadow-lg shadow-cyan-400/50">
+                        <i class="fas fa-music text-white"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-white">Now Playing</h4>
+                        <p class="text-sm text-gray-300" id="currentTrack">Loading...</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button onclick="togglePlay()" class="bg-gradient-to-r from-pink-500 to-purple-600 text-white p-3 rounded-full hover:from-pink-600 hover:to-purple-700 transition-colors shadow-lg shadow-pink-500/50">
+                        <i class="fas fa-play" id="playIcon"></i>
+                    </button>
+                    <div class="flex items-center space-x-2">
+                        <i class="fas fa-volume-up text-cyan-400"></i>
+                        <input type="range" min="0" max="100" value="80" class="w-20 h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shows Section -->
+    <section id="shows" class="py-20 bg-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-fade-in">
+                <h2 class="text-4xl font-bold text-white mb-4">Today's Schedule</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">Discover amazing shows and talented DJs bringing you the best music around the clock.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Morning Show -->
+                <div class="bg-gradient-to-br from-orange-400 to-red-500 rounded-2xl p-8 text-white relative overflow-hidden scale-in-hover scroll-slide-left scroll-stagger-1">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -translate-y-16 translate-x-16 float"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mr-4 scroll-rotate-in">
+                                <i class="fas fa-sun text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold">Morning Vibes</h3>
+                                <p class="text-orange-100">6:00 AM - 10:00 AM</p>
+                            </div>
+                        </div>
+                        <p class="text-orange-100 mb-4">Start your day with upbeat hits and positive energy to get you moving.</p>
+                        <div class="flex items-center text-sm">
+                            <i class="fas fa-user mr-2"></i>
+                            <span>DJ Sarah</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Afternoon Show -->
+                <div class="bg-gradient-to-br from-yellow-400 to-amber-500 rounded-2xl p-8 text-white relative overflow-hidden scale-in-hover scroll-scale-in scroll-stagger-2">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -translate-y-16 translate-x-16 float"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mr-4 scroll-rotate-in">
+                                <i class="fas fa-cloud-sun text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold">Afternoon Mix</h3>
+                                <p class="text-yellow-100">2:00 PM - 6:00 PM</p>
+                            </div>
+                        </div>
+                        <p class="text-yellow-100 mb-4">The perfect soundtrack for your afternoon with a mix of genres and styles.</p>
+                        <div class="flex items-center text-sm">
+                            <i class="fas fa-user mr-2"></i>
+                            <span>DJ Mike</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Evening Show -->
+                <div class="bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl p-8 text-white relative overflow-hidden scale-in-hover scroll-slide-right scroll-stagger-3">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -translate-y-16 translate-x-16 float"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mr-4 scroll-rotate-in">
+                                <i class="fas fa-moon text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold">Night Grooves</h3>
+                                <p class="text-purple-100">8:00 PM - 12:00 AM</p>
+                            </div>
+                        </div>
+                        <p class="text-purple-100 mb-4">Unwind with smooth beats and chill vibes for the perfect evening.</p>
+                        <div class="flex items-center text-sm">
+                            <i class="fas fa-user mr-2"></i>
+                            <span>DJ Alex</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News Section -->
+    <section id="news" class="py-20 bg-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-fade-in">
+                <h2 class="text-4xl font-bold text-white mb-4">Latest News</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">Stay updated with the latest music news, artist interviews, and industry insights.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <article class="bg-black/50 backdrop-blur-md rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 border border-cyan-400/30 scroll-slide-left scale-in-hover scroll-stagger-1">
+                    <div class="h-48 bg-gradient-to-br from-cyan-500 to-blue-600 relative">
+                        <div class="absolute inset-0 bg-black/20"></div>
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-white/90 text-cyan-600 px-3 py-1 rounded-full text-sm font-medium">Music</span>
+                        </div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <p class="text-sm opacity-90">January 15, 2024</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-3">
+                            <a href="#" class="hover:text-cyan-400 transition-colors">New Album Release from Local Artist</a>
+                        </h3>
+                        <p class="text-gray-300 mb-4">
+                            We're excited to announce the release of a new album from one of our favorite local artists. The album features 12 tracks that showcase the artist's unique style and musical evolution.
+                        </p>
+                        <a href="#" class="text-cyan-400 hover:text-cyan-300 font-medium inline-flex items-center">
+                            Read more <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="bg-black/50 backdrop-blur-md rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 border border-pink-400/30 scroll-scale-in scale-in-hover scroll-stagger-2">
+                    <div class="h-48 bg-gradient-to-br from-pink-500 to-purple-600 relative">
+                        <div class="absolute inset-0 bg-black/20"></div>
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-white/90 text-pink-600 px-3 py-1 rounded-full text-sm font-medium">Events</span>
+                        </div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <p class="text-sm opacity-90">January 12, 2024</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-3">
+                            <a href="#" class="hover:text-pink-400 transition-colors">Upcoming Music Festival Announced</a>
+                        </h3>
+                        <p class="text-gray-300 mb-4">
+                            Mark your calendars! We're hosting a three-day music festival featuring over 20 local and regional artists. The event will take place in the heart of downtown this summer.
+                        </p>
+                        <a href="#" class="text-pink-400 hover:text-pink-300 font-medium inline-flex items-center">
+                            Read more <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="bg-black/50 backdrop-blur-md rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300 border border-green-400/30 scroll-slide-right scale-in-hover scroll-stagger-3">
+                    <div class="h-48 bg-gradient-to-br from-green-500 to-emerald-600 relative">
+                        <div class="absolute inset-0 bg-black/20"></div>
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-white/90 text-green-600 px-3 py-1 rounded-full text-sm font-medium">Community</span>
+                        </div>
+                        <div class="absolute bottom-4 left-4 text-white">
+                            <p class="text-sm opacity-90">January 10, 2024</p>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-white mb-3">
+                            <a href="#" class="hover:text-green-400 transition-colors">Radio Station Celebrates 10th Anniversary</a>
+                        </h3>
+                        <p class="text-gray-300 mb-4">
+                            This month marks our 10th anniversary of bringing great music and community programming to our listeners. We want to thank everyone who has supported us over the years.
+                        </p>
+                        <a href="#" class="text-green-400 hover:text-green-300 font-medium inline-flex items-center">
+                            Read more <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 scroll-fade-in">
+                <h2 class="text-4xl font-bold text-white mb-4">Get in Touch</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">Have a request, suggestion, or just want to say hello? We'd love to hear from you!</p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-semibold text-white mb-6">Contact Information</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-center p-4 bg-black/50 backdrop-blur-md rounded-xl border border-cyan-400/30 scroll-slide-left scale-in-hover scroll-stagger-1">
+                            <div class="w-12 h-12 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-full flex items-center justify-center mr-4 shadow-lg shadow-cyan-400/50 float">
+                                <i class="fas fa-map-marker-alt text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white">Address</h4>
+                                <p class="text-gray-300">123 Radio Street, Music City, MC 12345</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center p-4 bg-black/50 backdrop-blur-md rounded-xl border border-pink-400/30 scroll-scale-in scale-in-hover scroll-stagger-2">
+                            <div class="w-12 h-12 bg-gradient-to-br from-pink-400 to-purple-500 rounded-full flex items-center justify-center mr-4 shadow-lg shadow-pink-400/50 float">
+                                <i class="fas fa-phone text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white">Phone</h4>
+                                <p class="text-gray-300">+1 (555) 123-4567</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center p-4 bg-black/50 backdrop-blur-md rounded-xl border border-green-400/30 scroll-slide-right scale-in-hover scroll-stagger-3">
+                            <div class="w-12 h-12 bg-gradient-to-br from-green-400 to-emerald-500 rounded-full flex items-center justify-center mr-4 shadow-lg shadow-green-400/50 float">
+                                <i class="fas fa-envelope text-white"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold text-white">Email</h4>
+                                <p class="text-gray-300">contact@radiostation.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8">
+                        <h4 class="text-lg font-semibold text-white mb-4">Business Hours</h4>
+                        <div class="space-y-2 bg-black/50 backdrop-blur-md rounded-xl p-6 border border-purple-400/30">
+                            <div class="flex justify-between py-2 border-b border-gray-700">
+                                <span class="font-medium text-white">Monday - Friday</span>
+                                <span class="text-gray-300">9:00 AM - 6:00 PM</span>
+                            </div>
+                            <div class="flex justify-between py-2 border-b border-gray-700">
+                                <span class="font-medium text-white">Saturday</span>
+                                <span class="text-gray-300">10:00 AM - 4:00 PM</span>
+                            </div>
+                            <div class="flex justify-between py-2">
+                                <span class="font-medium text-white">Sunday</span>
+                                <span class="text-gray-300">Closed</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <form class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-white mb-2">Name</label>
+                                <input type="text" id="name" name="name" required 
+                                       class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all text-white placeholder-gray-400">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-medium text-white mb-2">Email</label>
+                                <input type="email" id="email" name="email" required 
+                                       class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-pink-400 focus:border-transparent transition-all text-white placeholder-gray-400">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="subject" class="block text-sm font-medium text-white mb-2">Subject</label>
+                            <input type="text" id="subject" name="subject" required 
+                                   class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-green-400 focus:border-transparent transition-all text-white placeholder-gray-400">
+                        </div>
+                        <div>
+                            <label for="message" class="block text-sm font-medium text-white mb-2">Message</label>
+                            <textarea id="message" name="message" rows="5" required 
+                                      class="w-full px-4 py-3 bg-black/50 border border-gray-600 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-400 focus:border-transparent transition-all resize-none text-white placeholder-gray-400"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-gradient-to-r from-cyan-400 to-pink-500 text-white py-3 px-6 rounded-xl font-semibold hover:from-cyan-500 hover:to-pink-600 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-cyan-400/50">
+                            <i class="fas fa-paper-plane mr-2"></i>Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-16 border-t border-purple-500/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                                            <div class="flex items-center space-x-2 mb-4">
+                            <div class="flex flex-col items-center">
+                                <div class="text-lg font-bold text-yellow-400 mb-1" style="text-shadow: 1px 1px 0px #0066cc, -1px -1px 0px #0066cc, 1px -1px 0px #0066cc, -1px 1px 0px #0066cc;">Jammin'</div>
+                                <div class="bg-blue-600 text-yellow-400 font-bold text-xl px-2 py-0.5 rounded-lg shadow-lg" style="text-shadow: 1px 1px 0px #0066cc, -1px -1px 0px #0066cc, 1px -1px 0px #0066cc, -1px 1px 0px #0066cc; box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);">92</div>
+                            </div>
+                            <div class="border-l border-gray-600 h-6 mx-2"></div>
+                            <div>
+                                <p class="text-sm text-cyan-300">Live 24/7</p>
+                            </div>
+                        </div>
+                    <p class="text-gray-300 mb-4">Your Music, Your Station. Broadcasting the best music 24/7 with the latest hits and exclusive content.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-black/50 border border-cyan-400/30 rounded-full flex items-center justify-center hover:bg-cyan-400 hover:text-black transition-all duration-300 shadow-lg shadow-cyan-400/20">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-black/50 border border-pink-400/30 rounded-full flex items-center justify-center hover:bg-pink-400 hover:text-black transition-all duration-300 shadow-lg shadow-pink-400/20">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-black/50 border border-purple-400/30 rounded-full flex items-center justify-center hover:bg-purple-400 hover:text-black transition-all duration-300 shadow-lg shadow-purple-400/20">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-black/50 border border-green-400/30 rounded-full flex items-center justify-center hover:bg-green-400 hover:text-black transition-all duration-300 shadow-lg shadow-green-400/20">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4 text-white">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-300 hover:text-cyan-400 transition-colors">Home</a></li>
+                        <li><a href="#shows" class="text-gray-300 hover:text-pink-400 transition-colors">Shows</a></li>
+                        <li><a href="#news" class="text-gray-300 hover:text-green-400 transition-colors">News</a></li>
+                        <li><a href="#contact" class="text-gray-300 hover:text-purple-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4 text-white">Shows</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-cyan-400 transition-colors">Morning Vibes</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-pink-400 transition-colors">Afternoon Mix</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-green-400 transition-colors">Night Grooves</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-purple-400 transition-colors">Weekend Special</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4 text-white">Listen Live</h4>
+                    <button onclick="openPlayer()" class="bg-gradient-to-r from-cyan-400 to-pink-500 text-white px-6 py-3 rounded-full hover:from-cyan-500 hover:to-pink-600 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-cyan-400/50 w-full">
+                        <i class="fas fa-play mr-2"></i>Start Streaming
+                    </button>
+                    <p class="text-sm text-gray-300 mt-4">Join thousands of listeners worldwide enjoying the best music 24/7.</p>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2024 Radio Station. All rights reserved. | Made with <i class="fas fa-heart text-pink-500"></i> for music lovers</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Player Modal -->
+    <div id="playerModal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden z-50">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-black/90 backdrop-blur-md rounded-2xl shadow-2xl max-w-md w-full transform transition-all duration-300 scale-95 opacity-0 border border-purple-500/30" id="playerContent">
+                <div class="p-8">
+                    <div class="flex justify-between items-center mb-8">
+                        <h3 class="text-2xl font-bold text-white">🎵 Live Radio Player</h3>
+                        <button onclick="closePlayer()" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fas fa-times text-xl"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="text-center mb-8">
+                        <div class="w-40 h-40 bg-gradient-to-br from-cyan-400 to-pink-500 rounded-full mx-auto mb-6 flex items-center justify-center pulse-glow shadow-lg shadow-cyan-400/50">
+                            <i class="fas fa-music text-white text-4xl"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold text-white mb-2">Now Playing</h4>
+                        <p class="text-gray-300 mb-4" id="nowPlaying">Loading...</p>
+                        <div class="flex items-center justify-center space-x-2 text-sm text-green-400">
+                            <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                            <span>Live</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div class="flex justify-center space-x-4">
+                            <button onclick="previousTrack()" class="w-12 h-12 bg-black/50 border border-gray-600 rounded-full flex items-center justify-center hover:bg-cyan-400 hover:text-black transition-all duration-300">
+                                <i class="fas fa-step-backward text-gray-300"></i>
+                            </button>
+                            <button id="playBtn" onclick="togglePlay()" class="w-16 h-16 bg-gradient-to-r from-cyan-400 to-pink-500 rounded-full flex items-center justify-center hover:from-cyan-500 hover:to-pink-600 transition-all duration-300 shadow-lg shadow-cyan-400/50">
+                                <i class="fas fa-play text-white text-xl" id="playIcon"></i>
+                            </button>
+                            <button onclick="nextTrack()" class="w-12 h-12 bg-black/50 border border-gray-600 rounded-full flex items-center justify-center hover:bg-pink-400 hover:text-black transition-all duration-300">
+                                <i class="fas fa-step-forward text-gray-300"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-white mb-2">Volume</label>
+                                <input type="range" min="0" max="100" value="80" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer slider">
+                            </div>
+                            
+                            <div class="text-center">
+                                <p class="text-sm text-gray-400">Stream Status: <span id="streamStatus" class="font-medium text-green-400">Ready</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Player functionality
+        let isPlaying = false;
+        let currentTrack = 0;
+        const tracks = [
+            "Live Radio Stream - The Best Music 24/7",
+            "Morning Vibes with DJ Sarah",
+            "Afternoon Mix with DJ Mike", 
+            "Night Grooves with DJ Alex",
+            "Weekend Special - All Hits"
+        ];
+
+        function openPlayer() {
+            const modal = document.getElementById('playerModal');
+            const content = document.getElementById('playerContent');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+            showNowPlayingBar();
+        }
+
+        function closePlayer() {
+            const modal = document.getElementById('playerModal');
+            const content = document.getElementById('playerContent');
+            content.classList.add('scale-95', 'opacity-0');
+            content.classList.remove('scale-100', 'opacity-100');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function togglePlay() {
+            const playBtn = document.getElementById('playBtn');
+            const playIcon = document.getElementById('playIcon');
+            const streamStatus = document.getElementById('streamStatus');
+            const nowPlaying = document.getElementById('nowPlaying');
+            const currentTrackElement = document.getElementById('currentTrack');
+
+            if (!isPlaying) {
+                playBtn.classList.add('bg-green-600', 'hover:bg-green-700');
+                playBtn.classList.remove('bg-cyan-400', 'hover:bg-cyan-500');
+                playIcon.classList.remove('fa-play');
+                playIcon.classList.add('fa-pause');
+                streamStatus.textContent = 'Connected';
+                streamStatus.className = 'font-medium text-green-600';
+                nowPlaying.textContent = tracks[currentTrack];
+                currentTrackElement.textContent = tracks[currentTrack];
+                isPlaying = true;
+            } else {
+                playBtn.classList.remove('bg-green-600', 'hover:bg-green-700');
+                playBtn.classList.add('bg-cyan-400', 'hover:bg-cyan-500');
+                playIcon.classList.remove('fa-pause');
+                playIcon.classList.add('fa-play');
+                streamStatus.textContent = 'Paused';
+                streamStatus.className = 'font-medium text-yellow-600';
+                isPlaying = false;
+            }
+        }
+
+        function previousTrack() {
+            if (currentTrack > 0) {
+                currentTrack--;
+            } else {
+                currentTrack = tracks.length - 1;
+            }
+            updateTrackDisplay();
+        }
+
+        function nextTrack() {
+            currentTrack = (currentTrack + 1) % tracks.length;
+            updateTrackDisplay();
+        }
+
+        function updateTrackDisplay() {
+            const nowPlaying = document.getElementById('nowPlaying');
+            const currentTrackElement = document.getElementById('currentTrack');
+            if (isPlaying) {
+                nowPlaying.textContent = tracks[currentTrack];
+                currentTrackElement.textContent = tracks[currentTrack];
+            }
+        }
+
+        function showNowPlayingBar() {
+            const bar = document.getElementById('nowPlayingBar');
+            bar.classList.remove('translate-y-full');
+        }
+
+        // Smooth scrolling for navigation links
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('playerModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePlayer();
+            }
+        });
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We\'ll get back to you soon.');
+            this.reset();
+        });
+        
+        // Download app function
+        function downloadApp() {
+            // Create download modal
+            const modal = document.createElement('div');
+            modal.id = 'downloadModal';
+            modal.className = 'fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center';
+            modal.innerHTML = `
+                <div class="bg-black/90 backdrop-blur-md rounded-2xl shadow-2xl max-w-md w-full mx-4 border border-purple-500/30">
+                    <div class="p-8">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-2xl font-bold text-white">📱 Download Radio App</h3>
+                            <button onclick="closeDownloadModal()" class="text-gray-400 hover:text-white transition-colors">
+                                <i class="fas fa-times text-xl"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="text-center mb-8">
+                            <div class="w-24 h-24 bg-gradient-to-br from-cyan-400 to-pink-500 rounded-2xl mx-auto mb-4 flex items-center justify-center shadow-lg shadow-cyan-400/50">
+                                <i class="fas fa-mobile-alt text-white text-3xl"></i>
+                            </div>
+                            <h4 class="text-xl font-semibold text-white mb-2">Radio Station App</h4>
+                            <p class="text-gray-300 mb-4">Get the full experience with our mobile app</p>
+                        </div>
+
+                        <div class="space-y-4">
+                            <a href="#" onclick="downloadForPlatform('ios')" class="w-full bg-gradient-to-r from-blue-500 to-blue-600 text-white py-3 px-6 rounded-xl font-semibold hover:from-blue-600 hover:to-blue-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-blue-500/50 flex items-center justify-center">
+                                <i class="fab fa-apple mr-3 text-xl"></i>
+                                Download for iOS
+                            </a>
+                            
+                            <a href="#" onclick="downloadForPlatform('android')" class="w-full bg-gradient-to-r from-green-500 to-green-600 text-white py-3 px-6 rounded-xl font-semibold hover:from-green-600 hover:to-green-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-green-500/50 flex items-center justify-center">
+                                <i class="fab fa-google-play mr-3 text-xl"></i>
+                                Download for Android
+                            </a>
+                            
+                            <a href="#" onclick="downloadForPlatform('desktop')" class="w-full bg-gradient-to-r from-purple-500 to-purple-600 text-white py-3 px-6 rounded-xl font-semibold hover:from-purple-600 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 shadow-lg shadow-purple-500/50 flex items-center justify-center">
+                                <i class="fas fa-desktop mr-3 text-xl"></i>
+                                Download for Desktop
+                            </a>
+                        </div>
+                        
+                        <div class="mt-6 text-center">
+                            <p class="text-sm text-gray-400">Version 2.1.0 • 15.2 MB</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(modal);
+            
+            // Add click outside to close
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) {
+                    closeDownloadModal();
+                }
+            });
+            
+            // Add animation
+            setTimeout(() => {
+                modal.querySelector('.bg-black/90').style.transform = 'scale(1)';
+                modal.querySelector('.bg-black/90').style.opacity = '1';
+            }, 10);
+        }
+        
+        function closeDownloadModal() {
+            const modal = document.getElementById('downloadModal');
+            if (modal) {
+                modal.remove();
+            }
+        }
+        
+        function downloadForPlatform(platform) {
+            const messages = {
+                'ios': 'Redirecting to App Store...',
+                'android': 'Redirecting to Google Play Store...',
+                'desktop': 'Starting download for desktop...'
+            };
+            
+            // Show loading state
+            const button = event.target.closest('a');
+            const originalText = button.innerHTML;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin mr-3"></i>Downloading...';
+            button.style.pointerEvents = 'none';
+            
+            // Simulate download process
+            setTimeout(() => {
+                alert(messages[platform] + '\n\nNote: This is a demo. In a real app, this would redirect to the actual download page.');
+                button.innerHTML = originalText;
+                button.style.pointerEvents = 'auto';
+                closeDownloadModal();
+            }, 2000);
+        }
+
+        // Auto-update current track every 30 seconds
+        setInterval(() => {
+            if (isPlaying) {
+                nextTrack();
+            }
+        }, 30000);
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add some interactive effects
+            const cards = document.querySelectorAll('.bg-white.rounded-2xl');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-5px)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Scroll-triggered animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe elements with scroll animation classes
+            const scrollAnimatedElements = document.querySelectorAll('.scroll-fade-in, .scroll-slide-left, .scroll-slide-right, .scroll-scale-in, .scroll-rotate-in, .scroll-bounce-in');
+            scrollAnimatedElements.forEach(el => {
+                observer.observe(el);
+            });
+            
+            // Parallax effect for background elements
+            const parallaxElements = document.querySelectorAll('.parallax');
+            window.addEventListener('scroll', () => {
+                const scrolled = window.pageYOffset;
+                parallaxElements.forEach(el => {
+                    const speed = 0.5;
+                    el.style.transform = `translateY(${scrolled * speed}px)`;
+                });
+            });
+            
+            // Scroll progress indicator
+            const scrollProgress = document.querySelector('.scroll-progress');
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.pageYOffset;
+                const docHeight = document.body.offsetHeight - window.innerHeight;
+                const scrollPercent = (scrollTop / docHeight) * 100;
+                scrollProgress.style.width = scrollPercent + '%';
+            });
+            
+            // Add shimmer effect to buttons on hover
+            const buttons = document.querySelectorAll('button');
+            buttons.forEach(button => {
+                button.addEventListener('mouseenter', function() {
+                    this.classList.add('shimmer');
+                });
+                button.addEventListener('mouseleave', function() {
+                    this.classList.remove('shimmer');
+                });
+            });
+        });
+    </script>
+</body>
+</html> 
